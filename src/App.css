@@ -1,0 +1,195 @@
+.App {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(45deg, magenta, blue, orange);
+  padding: 20px;
+}
+
+.calculator {
+  background-color: #516978; /* Snorlax's body color */
+  border-radius: 20px;
+  padding: 20px 15px 40px 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  position: relative;
+  max-width: 300px;
+  margin: 60px auto;
+  border: 10px solid #2d3b44; /* Darker border for depth */
+}
+
+/* Snorlax's ears */
+.calculator::before,
+.calculator::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  width: 40px;
+  height: 40px;
+  background-color: #516978;
+  border: 8px solid #2d3b44;
+  border-radius: 50%;
+}
+
+.calculator::before {
+  left: 30px;
+}
+
+.calculator::after {
+  right: 30px;
+}
+
+/* Snorlax's eyes */
+.display::before,
+.display::after {
+  content: '-';
+  position: absolute;
+  top: 20px;
+  font-size: 40px;
+  color: #2d3b44;
+}
+
+.display::before {
+  left: 100px;
+}
+
+.display::after {
+  right: 100px;
+}
+
+.display {
+  background-color: #f0f0f0;
+  padding: 20px;
+  margin: 40px 0 20px 0;
+  text-align: right;
+  border-radius: 10px;
+  position: relative;
+  border: 8px solid #2d3b44;
+}
+
+.equation {
+  font-size: 16px;
+  color: #666;
+  min-height: 20px;
+  margin-bottom: 5px;
+}
+
+.result {
+  font-size: 24px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 15px;
+  background-color: #c4d3dd;
+  border-radius: 15px;
+  border: 6px solid #2d3b44;
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 3px solid #2d3b44;
+}
+
+/* Rainbow colors for buttons */
+button:nth-child(7n+1) { background-color: #ff0000; } /* Red */
+button:nth-child(7n+2) { background-color: #ff7f00; } /* Orange */
+button:nth-child(7n+3) { background-color: #ffff00; color: #000; } /* Yellow */
+button:nth-child(7n+4) { background-color: #00ff00; } /* Green */
+button:nth-child(7n+5) { background-color: #0000ff; } /* Blue */
+button:nth-child(7n+6) { background-color: #4b0082; } /* Indigo */
+button:nth-child(7n) { background-color: #8b00ff; } /* Violet */
+
+button:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+.span-2 {
+  grid-column: span 2;
+  border-radius: 25px;
+}
+
+/* Snorlax's belly pattern */
+.buttons::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 40px;
+  background-color: #c4d3dd;
+  border: 8px solid #2d3b44;
+  border-radius: 0 0 40px 40px;
+}
+
+.drawing-board {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  margin-left: 20px;
+  min-width: 640px;
+}
+
+.drawing-board canvas {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  cursor: crosshair;
+  background-color: white;
+}
+
+.controls {
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+}
+
+.controls button {
+  padding: 8px 16px;
+  border-radius: 5px;
+  background-color: #4b0082;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.controls button:hover {
+  opacity: 0.9;
+}
+
+.controls button:active {
+  transform: scale(0.95);
+}
+
+.size-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-right: 15px;
+}
+
+.size-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.size-controls input[type="range"] {
+  width: 100px;
+  margin: 0 8px;
+}
